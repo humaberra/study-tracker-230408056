@@ -2,6 +2,7 @@
 // It does NOT connect to the database and does NOT listen on a port (see server.js).
 import express from 'express';
 import coursesRouter from './routes/courses.js';
+import tasksRouter from './routes/tasks.js';
 import notFound from './middleware/notFound.js';
 import errorHandler from './middleware/errorHandler.js';
 
@@ -18,6 +19,7 @@ app.get('/api/health', (req, res) => {
 
 // One router per resource, mounted under /api/...
 app.use('/api/courses', coursesRouter);
+app.use('/api/tasks', tasksRouter);
 
 // Every unmatched URL -> HttpError(404)
 app.use(notFound);
