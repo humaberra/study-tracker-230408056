@@ -1,3 +1,4 @@
+
 import { Router } from 'express';
 import Task, { TASK_STATUSES } from '../models/Task.js';
 import Course from '../models/Course.js';
@@ -21,14 +22,14 @@ router.get('/', async (req, res) => {
   const { status, course } = req.query;
   const filter = {};
 
-  if (status !== undefined && status !== '') {
+  if (status !== undefined) {
     if (!TASK_STATUSES.includes(status)) {
       throw new HttpError(400, `status must be one of: ${TASK_STATUSES.join(', ')}`);
     }
     filter.status = status;
   }
 
-  if (course !== undefined && course !== '') {
+  if (course !== undefined) {
     if (!isObjectId(course)) {
       throw new HttpError(400, 'Invalid course id');
     }
@@ -36,11 +37,14 @@ router.get('/', async (req, res) => {
   }
 
   const page = parsePositiveInt(req.query.page, 'page', { fallback: 1 });
-  const limit = parsePositiveInt(req.query.limit, 'limit', { fallback: 10, max: MAX_LIMIT });
+  const limit = parsePositiveInt(req.query.limit, 'limit', {
+    fallback: 10,
+    max: MAX_LIMIT,
+  });
 
   const [items, total] = await Promise.all([
     Task.find(filter)
-      .sort({ createdAt: -1, _id: -1 }) // newest first, _id breaks ties
+      .sort({ createdAt: -1, _id: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
       .populate('course', COURSE_SUMMARY),
@@ -52,10 +56,13 @@ router.get('/', async (req, res) => {
 
 // GET /api/tasks/:id
 router.get('/:id', async (req, res) => {
-  const task = await Task.findById(req.params.id).populate('course', COURSE_SUMMARY);
+  const task = await Task.findById(req.params.id)
+    .populate('course', COURSE_SUMMARY);
+
   if (!task) {
     throw new HttpError(404, 'Task not found');
   }
+
   res.json(task);
 });
 
@@ -64,9 +71,10 @@ router.post('/', async (req, res) => {
   const data = pick(req.body, CREATE_FIELDS);
 
   // A well-formed course id that does not exist is a 404.
-  // A missing or malformed one is left to the schema validation (400).
+  // A missing or malformed one is left to schema validation.
   if (isObjectId(data.course)) {
     const courseExists = await Course.exists({ _id: data.course });
+
     if (!courseExists) {
       throw new HttpError(404, `Course ${data.course} does not exist`);
     }
@@ -74,10 +82,11 @@ router.post('/', async (req, res) => {
 
   const task = await Task.create(data);
   await task.populate('course', COURSE_SUMMARY);
+
   res.status(201).json(task);
 });
 
-// PATCH /api/tasks/:id  (title, status, dueDate only)
+// PATCH /api/tasks/:id (title, status, dueDate only)
 router.patch('/:id', async (req, res) => {
   const update = pick(req.body, UPDATE_FIELDS);
   requireSomeFields(update, UPDATE_FIELDS);
@@ -96,15 +105,18 @@ router.patch('/:id', async (req, res) => {
   if (!task) {
     throw new HttpError(404, 'Task not found');
   }
+
   res.json(task);
 });
 
 // DELETE /api/tasks/:id
 router.delete('/:id', async (req, res) => {
   const task = await Task.findByIdAndDelete(req.params.id);
+
   if (!task) {
     throw new HttpError(404, 'Task not found');
   }
+
   res.status(204).end();
 });
 

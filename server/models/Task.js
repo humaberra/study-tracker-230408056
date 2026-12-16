@@ -1,3 +1,4 @@
+
 import mongoose from 'mongoose';
 import { toJSONOptions } from './toJSONTransform.js';
 
@@ -20,6 +21,7 @@ const taskSchema = new mongoose.Schema(
     },
     status: {
       type: String,
+      required: [true, 'Status is required'],
       enum: {
         values: TASK_STATUSES,
         message: `Status must be one of: ${TASK_STATUSES.join(', ')}`,

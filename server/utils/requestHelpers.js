@@ -1,3 +1,4 @@
+
 import HttpError from '../middleware/HttpError.js';
 
 const OBJECT_ID_PATTERN = /^[a-f\d]{24}$/i;
@@ -30,16 +31,21 @@ export function requireSomeFields(update, allowedKeys) {
 
 // Parses an optional positive integer query parameter.
 export function parsePositiveInt(raw, name, { fallback, max }) {
-  if (raw === undefined || raw === '') return fallback;
+  if (raw === undefined) return fallback;
+
   if (typeof raw !== 'string' || !/^\d+$/.test(raw)) {
     throw new HttpError(400, `${name} must be a positive integer`);
   }
+
   const value = Number(raw);
-  if (value < 1) {
-    throw new HttpError(400, `${name} must be at least 1`);
+
+  if (!Number.isSafeInteger(value) || value < 1) {
+    throw new HttpError(400, `${name} must be a positive integer`);
   }
+
   if (max !== undefined && value > max) {
     throw new HttpError(400, `${name} must be at most ${max}`);
   }
+
   return value;
 }
