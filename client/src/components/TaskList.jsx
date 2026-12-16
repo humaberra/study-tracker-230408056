@@ -7,7 +7,13 @@ const STATUS_LABELS = {
   done: 'Done',
 };
 
-export default function TaskList({ tasks }) {
+export default function TaskList({
+  tasks,
+  onEdit,
+  onDelete,
+  onStatusChange,
+  busy = false,
+}) {
   if (tasks.length === 0) {
     return (
       <p className="empty-state">
@@ -47,6 +53,47 @@ export default function TaskList({ tasks }) {
                 })
               : 'No due date'}
           </p>
+
+          {onStatusChange && (
+            <label className="task-status-control">
+              Change status
+              <select
+                value={task.status}
+                disabled={busy}
+                onChange={(event) =>
+                  onStatusChange(task.id, event.target.value)
+                }
+              >
+                <option value="todo">To do</option>
+                <option value="doing">In progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+          )}
+
+          <div className="task-actions">
+            {onEdit && (
+              <button
+                className="secondary-button"
+                type="button"
+                disabled={busy}
+                onClick={() => onEdit(task)}
+              >
+                Edit
+              </button>
+            )}
+
+            {onDelete && (
+              <button
+                className="danger-button"
+                type="button"
+                disabled={busy}
+                onClick={() => onDelete(task)}
+              >
+                Delete
+              </button>
+            )}
+          </div>
         </article>
       ))}
     </div>
