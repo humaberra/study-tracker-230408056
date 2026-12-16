@@ -349,3 +349,64 @@ button:disabled {
     padding: 16px;
   }
 }
+/* Course details page */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.course-details-card {
+  background: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.course-code {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.course-details-card h3 {
+  margin: 14px 0 8px;
+  font-size: 24px;
+  color: #1e293b;
+}
+
+.course-details-card p {
+  margin-bottom: 0;
+  color: #64748b;
+}
+
+.course-filters {
+  grid-template-columns: 1fr;
+}
+
+.course-filters label {
+  max-width: 400px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .course-details-card {
+    padding: 16px;
+  }
+
+  .course-details-card h3 {
+    font-size: 20px;
+  }
+}
