@@ -410,3 +410,58 @@ button:disabled {
     font-size: 20px;
   }
 }
+
+/* Course management */
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.main-nav a {
+  font-weight: 500;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.course-card {
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.course-card h3 {
+  margin: 12px 0;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.course-card .course-code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.course-card a {
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .course-list {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card {
+    padding: 16px;
+  }
+
+  .main-nav {
+    gap: 16px;
+  }
+}
