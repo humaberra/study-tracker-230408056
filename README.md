@@ -76,7 +76,7 @@ study-tracker/
 │   ├── server.js
 │   └── package.json
 ├── .gitignore
-├── docker-compose.yml
+├── compose.yaml
 └── README.md
 ```
 
@@ -96,6 +96,18 @@ Clone the repository:
 git clone https://github.com/humaberra/study-tracker-230408056.git
 cd study-tracker-230408056
 ```
+
+Create the root environment file:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and set your MongoDB username and password.
+
+MongoDB authentication is enabled. The real `.env` file is excluded from Git.
+
+MongoDB credentials are initialized when the database volume is first created. Changing `.env` alone does not change existing database credentials.
 
 Build and start the application:
 
@@ -132,7 +144,7 @@ Expected response: HTTP 200 OK.
 Insert sample courses and tasks:
 
 ```bash
-docker compose exec server node seed.js
+docker compose exec api node seed.js
 ```
 
 The seed script provides three courses and seven sample tasks. It uses upsert operations to avoid inserting duplicate seed records when run repeatedly.
@@ -162,13 +174,13 @@ nginx + React (client)
    |
    | /api/*
    v
-Express API (server:3000)
+Express API (api:3000)
    |
    v
 MongoDB (mongo:27017)
    |
    v
-Named volume (mongo_data)
+Named volume (mongo_auth_data)
 ```
 
 The client uses a multi-stage Docker build. Node.js builds the React application, and nginx serves the generated static files.
@@ -348,7 +360,7 @@ Paginated response structure:
 
 ## 10. Data Persistence
 
-MongoDB stores its data in the named Docker volume `mongo_data`, mounted at `/data/db`.
+MongoDB stores its data in the named Docker volume `mongo_auth_data`, mounted at `/data/db`.
 
 Stopping and recreating containers does not remove this volume.
 
